@@ -124,7 +124,9 @@ const projects = [
       "Admin restaurant operations",
     ],
     stack: ["React", "Node.js", "Express.js"],
-    links: true,
+    links: {
+      live: "http://addis-eats-restaurant2.vercel.app/",
+    },
   },
   {
     title: "Enllite for All",
