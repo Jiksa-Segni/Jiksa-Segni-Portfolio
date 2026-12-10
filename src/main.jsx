@@ -98,21 +98,24 @@ const projects = [
     title: "Personal Portfolio",
     type: "Portfolio Website",
     image: "/images/personal-portfolio.jpg",
-    desc: "A responsive personal portfolio built with React to showcase my experience, skills, education and selected projects.",
+    desc: "A responsive React portfolio that presents my engineering background, full-stack skills, selected work and professional experience.",
     features: [
       "Responsive portfolio layout",
       "Project and skills showcase",
       "Experience and education timeline",
-      "Contact and social links",
+      "Accessible EmailJS contact form",
     ],
-    stack: ["React", "JavaScript", "CSS"],
-    links: false,
+    stack: ["React", "JavaScript", "CSS", "EmailJS"],
+    links: {
+      live: "https://jiksa-segni-dev-portfolio-lfnambl0m-jiksa-segni.vercel.app/",
+      github: "https://github.com/Jiksa-Segni/Jiksa-Segni-Portfolio",
+    },
   },
   {
     title: "Addis Eats",
     type: "Restaurant Platform",
     image: "/images/addis-eats.png",
-    desc: "A full restaurant web application with customer ordering and administration functionality.",
+    desc: "A full-stack restaurant platform for discovering Addis Eats menus, managing orders and supporting customer and administration workflows.",
     features: [
       "Menu and category filtering",
       "Dish details and cart management",
@@ -127,7 +130,7 @@ const projects = [
     title: "Enllite for All",
     type: "E-Learning Platform",
     image: "/images/enllite-for-all.svg",
-    desc: "An e-learning platform developed during a front-end development internship with responsive interfaces and role-based access.",
+    desc: "A responsive e-learning interface developed during a front-end internship, with role-aware views for students, instructors, administrators and parents.",
     features: [
       "Responsive front-end components",
       "Student, Instructor, Admin and Parent roles",
@@ -140,7 +143,7 @@ const projects = [
     title: "Fingerprint-Based Voting System",
     type: "Final Year Project",
     image: "/images/fingerprint-voting.svg",
-    desc: "A university final-year project combining a React frontend, Laravel backend and Arduino fingerprint authentication.",
+    desc: "An AI- and biometrics-focused university project that connects fingerprint authentication hardware with a React interface and Laravel backend.",
     features: [
       "Fingerprint verification",
       "Role-based access",
@@ -474,8 +477,8 @@ function App() {
               Things I've <em>built.</em>
             </h2>
             <p>
-              Selected projects that reflect my experience across frontend,
-              backend, hardware and software integration.
+              Selected work across full-stack development, including Addis Eats,
+              e-learning, and AI-oriented biometric system projects.
             </p>
           </div>
           <div className="project-grid">
@@ -509,12 +512,16 @@ function App() {
                   <div className="project-actions">
                     {p.links ? (
                       <>
-                        <a href="#" onClick={(e) => e.preventDefault()}>
-                          Live Demo <ExternalLink size={13} />
-                        </a>
-                        <a href="#" onClick={(e) => e.preventDefault()}>
-                          GitHub <Code2 size={13} />
-                        </a>
+                        {p.links.live && (
+                          <a href={p.links.live} target="_blank" rel="noreferrer">
+                            Live Demo <ExternalLink size={13} />
+                          </a>
+                        )}
+                        {p.links.github && (
+                          <a href={p.links.github} target="_blank" rel="noreferrer">
+                            GitHub <Code2 size={13} />
+                          </a>
+                        )}
                       </>
                     ) : (
                       <span className="private">
