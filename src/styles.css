@@ -21,14 +21,20 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
 }
 a { text-decoration: none; color: inherit; }
 button, input, textarea { font: inherit; }
+img { max-width: 100%; }
 
 .app {
   position: relative;
@@ -959,7 +965,11 @@ main > .section:not(.about):not(.contact) {
     background: rgba(41,41,41,.98);
     border-bottom: 1px solid rgba(255,255,255,.12);
   }
-  .links.open { display: flex; }
+  .links.open {
+    display: flex;
+    max-height: calc(100svh - 70px);
+    overflow-y: auto;
+  }
   .links a:not(.hire) { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .hero-content { grid-template-columns: minmax(0, 1fr) minmax(210px, .7fr); }
   .hero-photo { width: 62%; }
@@ -988,7 +998,11 @@ main > .section:not(.about):not(.contact) {
   .header-hire { display: none; }
   .mobile-hire { display: inline-flex; margin-top: 8px; padding: 0 16px !important; }
   .links { display: none; position: absolute; top: 66px; left: 0; right: 0; background: rgba(41,41,41,.98); border-bottom: 1px solid rgba(255,255,255,.12); padding: 10px 24px 20px; flex-direction: column; align-items: stretch; gap: 0; }
-  .links.open { display: flex; }
+  .links.open {
+    display: flex;
+    max-height: calc(100svh - 66px);
+    overflow-y: auto;
+  }
   .links a:not(.hire) { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .hire { text-align: center; }
   .hero {
@@ -1028,6 +1042,11 @@ main > .section:not(.about):not(.contact) {
   .section { padding-top: 75px; padding-bottom: 75px; }
   main > .section:not(.about):not(.contact) { scroll-margin-top: 66px; }
   .skill-grid, .project-grid { grid-template-columns: 1fr; }
+  .hero-actions { width: 100%; }
+  .hero-actions .hero-button { flex: 1 1 150px; }
+  .project { min-width: 0; }
+  .project-body { min-width: 0; }
+  .project-actions { flex-wrap: wrap; }
   .about { padding: 64px 24px; }
   .about-profile { grid-template-columns: 1fr; gap: 28px; }
   .about-photo { width: min(100%, 390px); aspect-ratio: 1 / 1.08; }
@@ -1219,5 +1238,22 @@ main > .section:not(.about):not(.contact) {
 @media (max-width: 700px) {
   .contact-form {
     padding: 20px;
+  }
+
+  .contact-box,
+  .contact-form-column,
+  .contact-copy {
+    min-width: 0;
+  }
+
+  .contact-detail,
+  .contact-detail > span:last-child,
+  .contact-detail small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .project-actions a {
+    max-width: 100%;
   }
 }
