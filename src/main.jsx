@@ -416,14 +416,13 @@ function App() {
               </h2>
               <p>
                 I am an Electrical and Computer Engineering graduate from Arba
-                Minch University. I enjoy creating intuitive web applications
-                and solving practical problems with software, while bringing an
-                engineer's perspective to every project.
+                Minch University, with a strong foundation in software
+                development and problem solving.
               </p>
               <p>
-                My experience includes building responsive React interfaces,
-                full-stack web applications, and projects that connect software
-                with hardware.
+                I develop responsive, full-stack applications using React,
+                JavaScript, Node.js and Python, and I am actively expanding my
+                skills in AI, Machine Learning and Data Science.
               </p>
               <div className="about-facts">
                 <div>
