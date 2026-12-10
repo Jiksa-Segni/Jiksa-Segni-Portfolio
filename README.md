@@ -5,7 +5,9 @@ A modern, responsive personal portfolio website built with **React.js and Vite**
 
 ## Live Demo
 
-https://jiksa-segni-dev-portfolio-lfnambl0m-jiksa-segni.vercel.app/
+**Portfolio:** https://jiksa-segni-dev-portfolio-lfnambl0m-jiksa-segni.vercel.app/
+
+**Repository:** https://github.com/Jiksa-Segni/Jiksa-Segni-Portfolio
 
 ## About the Project
 
@@ -87,6 +89,23 @@ Open the local URL provided by Vite in your browser.
 ```bash
 npm run build
 ```
+
+The production files are generated in the `dist/` directory.
+
+## Deployment
+
+The portfolio can be deployed to Vercel, Netlify, or any static hosting provider that supports Vite builds.
+
+For Vercel:
+
+1. Import the GitHub repository.
+2. Use `npm run build` as the build command and `dist` as the output directory.
+3. Add the three `VITE_EMAILJS_*` environment variables in the project settings.
+4. Deploy the production branch.
+
+## SEO and Social Metadata
+
+The page includes a descriptive title, meta description, keywords, robots instructions, canonical URL, and Open Graph/Twitter card metadata.
 
 ## Project Structure
 
