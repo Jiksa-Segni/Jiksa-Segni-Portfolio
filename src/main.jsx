@@ -355,15 +355,21 @@ function App() {
                 Segni<span className="hero-caret">|</span>
               </h1>
               <p className="hero-role">
-                Software Developer <span>&</span> Computer Engineer
+                Full-Stack Developer | AI &amp; Data Science Enthusiast
               </p>
               <p className="hero-summary">
-                I make the complex simple—building useful digital experiences
-                with thoughtful design and solid engineering.
+                I am an Electrical and Computer Engineering graduate who builds
+                responsive, full-stack web applications and explores practical
+                solutions in AI and Data Science.
               </p>
-              <a className="hero-button" href="#contact">
-                Contact Me <ArrowUpRight size={16} />
-              </a>
+              <div className="hero-actions">
+                <a className="hero-button" href="#contact">
+                  Hire Me <ArrowUpRight size={16} />
+                </a>
+                <a className="hero-button hero-button-secondary" href="#projects">
+                  View Projects <ArrowUpRight size={16} />
+                </a>
+              </div>
             </div>
             <div className="hero-photo-note">
               <span className="hero-photo-ring">
