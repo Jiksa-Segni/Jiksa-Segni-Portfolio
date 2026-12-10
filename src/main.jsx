@@ -174,6 +174,7 @@ function App() {
   });
   const [formStatus, setFormStatus] = useState("idle");
   const [formMessage, setFormMessage] = useState("");
+  const [formErrors, setFormErrors] = useState({});
   const pointerRef = useRef({ x: 50, y: 50 });
   const close = () => setOpen(false);
 
@@ -184,27 +185,71 @@ function App() {
       ...previous,
       [name]: value,
     }));
+    setFormErrors((previous) => ({ ...previous, [name]: "" }));
+    if (formStatus === "success" || formStatus === "error") {
+      setFormStatus("idle");
+      setFormMessage("");
+    }
   };
 
   const handleFormSubmit = async (event) => {
     event.preventDefault();
+
+    const cleanedData = {
+      from_name: formData.from_name.trim(),
+      from_email: formData.from_email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+    };
+    const errors = {};
+
+    if (cleanedData.from_name.length < 2) {
+      errors.from_name = "Please enter at least 2 characters.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanedData.from_email)) {
+      errors.from_email = "Please enter a valid email address.";
+    }
+    if (cleanedData.subject.length < 3) {
+      errors.subject = "Please enter a subject with at least 3 characters.";
+    }
+    if (cleanedData.message.length < 10) {
+      errors.message = "Please enter a message with at least 10 characters.";
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
+      setFormStatus("error");
+      setFormMessage("Please correct the highlighted fields.");
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setFormStatus("error");
+      setFormMessage("Email service is not configured. Please use the email link instead.");
+      return;
+    }
 
     setFormStatus("sending");
     setFormMessage("");
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
-          ...formData,
-          reply_to: formData.from_email,
+          ...cleanedData,
+          reply_to: cleanedData.from_email,
         },
-        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
+        { publicKey },
       );
 
       setFormStatus("success");
       setFormMessage("Your message has been sent successfully!");
+      setFormErrors({});
       setFormData({
         from_name: "",
         from_email: "",
@@ -673,8 +718,15 @@ function App() {
                     placeholder="Enter your name"
                     value={formData.from_name}
                     onChange={handleFormChange}
+                    aria-invalid={Boolean(formErrors.from_name)}
+                    aria-describedby="contact-name-error"
                     required
                   />
+                  {formErrors.from_name && (
+                    <small className="field-error" id="contact-name-error">
+                      {formErrors.from_name}
+                    </small>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -686,8 +738,15 @@ function App() {
                     placeholder="Enter your email"
                     value={formData.from_email}
                     onChange={handleFormChange}
+                    aria-invalid={Boolean(formErrors.from_email)}
+                    aria-describedby="contact-email-error"
                     required
                   />
+                  {formErrors.from_email && (
+                    <small className="field-error" id="contact-email-error">
+                      {formErrors.from_email}
+                    </small>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -699,8 +758,15 @@ function App() {
                     placeholder="What is this about?"
                     value={formData.subject}
                     onChange={handleFormChange}
+                    aria-invalid={Boolean(formErrors.subject)}
+                    aria-describedby="contact-subject-error"
                     required
                   />
+                  {formErrors.subject && (
+                    <small className="field-error" id="contact-subject-error">
+                      {formErrors.subject}
+                    </small>
+                  )}
                 </div>
 
                 <div className="form-group">
@@ -712,8 +778,15 @@ function App() {
                     rows="5"
                     value={formData.message}
                     onChange={handleFormChange}
+                    aria-invalid={Boolean(formErrors.message)}
+                    aria-describedby="contact-message-error"
                     required
                   />
+                  {formErrors.message && (
+                    <small className="field-error" id="contact-message-error">
+                      {formErrors.message}
+                    </small>
+                  )}
                 </div>
 
                 <button
@@ -728,8 +801,8 @@ function App() {
                 {formMessage && (
                   <p
                     className={`form-feedback ${formStatus}`}
-                    role="status"
-                    aria-live="polite"
+                    role={formStatus === "error" ? "alert" : "status"}
+                    aria-live={formStatus === "error" ? "assertive" : "polite"}
                   >
                     {formMessage}
                   </p>

@@ -1154,6 +1154,17 @@ main > .section:not(.about):not(.contact) {
   border-color: #39c89c;
 }
 
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: #ff7777;
+}
+
+.field-error {
+  color: #ff7777;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .form-group input::placeholder,
 .form-group textarea::placeholder {
   color: rgba(255, 255, 255, 0.38);
