@@ -626,6 +626,7 @@ function App() {
         </section>
 
         <section
+          id="education"
           className={`section education ${activeSection === "education" ? "active" : ""}`}
         >
           <div className="section-head">
