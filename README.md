@@ -141,8 +141,8 @@ Jiksa-Segni-Portfolio/
 
 - GitHub: https://github.com/Jiksa-Segni
 - Email: jiksasegni21@gmail.com
--LinkedIn:-https://www.linkedin.com/in/jiksa-segni-6a1a9a30a
--Telegram:- https://t.me/N_i_rgb_ye
+- LinkedIn:-https://www.linkedin.com/in/jiksa-segni-6a1a9a30a
+- Telegram:- https://t.me/N_i_rgb_ye
 - Location: Addis Ababa, Ethiopia
 
 ---
