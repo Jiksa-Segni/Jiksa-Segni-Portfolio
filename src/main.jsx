@@ -214,10 +214,6 @@ function App() {
     if (cleanedData.subject.length < 3) {
       errors.subject = "Please enter a subject with at least 3 characters.";
     }
-    if (cleanedData.message.length < 10) {
-      errors.message = "Please enter a message with at least 10 characters.";
-    }
-
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
       setFormStatus("error");
