@@ -5,7 +5,7 @@ A modern, responsive personal portfolio website built with **React.js and Vite**
 
 ## Live Demo
 
-**Portfolio:** https://jiksa-segni-dev-portfolio-lfnambl0m-jiksa-segni.vercel.app/
+**Portfolio:** https://jiksa-segni-portfolio.vercel.app/
 
 **Repository:** https://github.com/Jiksa-Segni/Jiksa-Segni-Portfolio
 
@@ -74,6 +74,18 @@ VITE_EMAILJS_PUBLIC_KEY=your_public_key
 
 Replace the example values with your own EmailJS credentials.
 
+In your EmailJS template, use these parameter names to match the contact form:
+
+```text
+{{from_name}}
+{{from_email}}
+{{subject}}
+{{message}}
+{{reply_to}}
+```
+
+Set the template's **Reply To** field to `{{reply_to}}` so replies go to the sender.
+
 **Security note:** Never commit `.env.local` or share your private configuration values.
 
 ### 5. Start the development server
@@ -129,6 +141,8 @@ Jiksa-Segni-Portfolio/
 
 - GitHub: https://github.com/Jiksa-Segni
 - Email: jiksasegni21@gmail.com
+-LinkedIn:-https://www.linkedin.com/in/jiksa-segni-6a1a9a30a
+-Telegram:- https://t.me/N_i_rgb_ye
 - Location: Addis Ababa, Ethiopia
 
 ---

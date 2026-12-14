@@ -107,7 +107,7 @@ const projects = [
     ],
     stack: ["React", "JavaScript", "CSS", "EmailJS"],
     links: {
-      live: "https://jiksa-segni-dev-portfolio-lfnambl0m-jiksa-segni.vercel.app/",
+      live: "https://jiksa-segni-portfolio.vercel.app/",
       github: "https://github.com/Jiksa-Segni/Jiksa-Segni-Portfolio",
     },
   },
