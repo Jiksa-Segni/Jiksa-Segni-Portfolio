@@ -7,7 +7,6 @@ A modern, responsive personal portfolio website built with **React.js and Vite**
 
 **Portfolio:** https://jiksa-segni-portfolio.vercel.app/
 
-**Repository:** https://github.com/Jiksa-Segni/Jiksa-Segni-Portfolio
 
 ## About the Project
 
