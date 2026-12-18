@@ -461,7 +461,7 @@ function App() {
               </div>
               <a
                 className="hero-button cv-button"
-                href="/Jiksa_Segni_Software_CV.pdf"
+                href="/Jiksa_Segni_CV.pdf"
                 download
               >
                 Download CV <ArrowUpRight size={15} />
